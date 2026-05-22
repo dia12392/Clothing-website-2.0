@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA / Minimal Apparel</title>
+    
+    <!-- EMBEDDED CSS (Styling Engine) -->
+    <style>
+        :root {
+            --bg: #fcfbf9;
+            --surface: #ffffff;
+            --text-primary: #111111;
+            --text-secondary: #767676;
+            --border: #e8e6e1;
+            --accent: #111111;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font);
+            letter-spacing: -0.01em;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation styling */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 6%;
+            background: rgba(252, 251, 249, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--text-primary);
+        }
+
+        .cart-toggle {
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--text-primary);
+            padding-bottom: 2px;
+        }
+
+        /* Editorial Banner */
+        .hero {
+            height: 55vh;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.15)), 
+                        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .hero-details h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .hero-details p {
+            font-size: 16px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* Layout Container */
+        .main-store {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 48px;
+            padding: 80px 6%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* Filter System */
+        .sidebar-filters h2 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .filter-list {
+            list-style: none;
+        }
+
+        .filter-item {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 15px;
+            padding: 10px 0;
+            display: block;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .filter-item:hover, .filter-item.active {
+            color: var(--text-primary);
+            padding-left: 4px;
+            font-weight: 500;
+        }
+
+        /* Showcased Product Grids */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .item-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            background-color: #f4f1eb;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .item-card:hover .img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .item-meta {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-meta .tag {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .item-meta h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .item-meta .cost {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            margin-top: auto;
+        }
+
+        .add-to-bag {
+            width: 100%;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .add-to-bag:hover {
+            opacity: 0.85;
+        }
+
+        /* Drawer Cart Menu Framework */
+        .side-cart {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: 440px;
+            height: 100%;
+            background: var(--surface);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.03);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .side-cart.visible {
+            right: 0;
+        }
+
+        .cart-title-area {
+            padding: 32px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title-area h2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .exit-cart {
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .cart-scrollway {
+            flex-grow: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .empty-basket {
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 60px;
+            font-size: 15px;
+        }
+
+        .cart-entry {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-entry img {
+            width: 80px;
+            height: 105px;
+            object-fit: cover;
+            background-color: #f4f1eb;
+        }
+
+        .entry-details {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .entry-details h4 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .entry-details .entry-price {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: auto;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .control-btn {
+            background: none;
+            border: 1px solid var(--border);
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .control-btn:hover {
+            background: var(--bg);
+        }
+
+        /* Cart Receipt Breakdown */
+        .cart-checkout-box {
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            background: #faf9f6;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+
+        .receipt-row.grand-total {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .pay-button {
+            width: 100%;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 18px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        /* Window Screen Mask Overlay */
+        .body-screen-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(4px);
+            z-index: 95;
+            display: none;
+        }
+
+        .body-screen-mask.visible {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 100px;
+        }
+
+        /* Adaptive Tablet/Mobile System views */
+        @media (max-width: 820px) {
+            .main-store {
+                grid-template-columns: 1fr;
+                padding-top: 40px;
+            }
+            .sidebar-filters h2 {
+                margin-bottom: 12px;
+            }
+            .filter-list {
+                display: flex;
+                gap: 20px;
+                overflow-x: auto;
+                padding-bottom: 12px;
+                border-bottom: 1px solid var(--border);
+            }
+            .filter-item {
+                width: auto;
+                white-space: nowrap;
+            }
+            .side-cart {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Navigation Bar Component -->
+    <header>
+        <div class="logo">AURA</div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Collections</a></li>
+                <li><a href="#">Journal</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+        <button class="cart-toggle" onclick="toggleCartDisplay()">
+            Bag (<span id="cart-counter">0</span>)
+        </button>
+    </header>
+
+    <!-- Visual Header Billboard -->
+    <section class="hero">
+        <div class="hero-details">
+            <h1>The Fine Edition</h1>
+            <p>Sustainably sourced fabrics sculpted into high-utility, timeless essentials.</p>
+        </div>
+    </section>
+
+    <!-- Main Shop Section Grid Blueprint -->
+    <main class="main-store">
+        <aside class="sidebar-filters">
+            <h2>Categories</h2>
+            <div class="filter-list">
+                <button class="filter-item active" onclick="applyGridFilter('all')">View All</button>
+                <button class="filter-item" onclick="applyGridFilter('tops')">Tops</button>
+                <button class="filter-item" onclick="applyGridFilter('outerwear')">Outerwear</button>
+                <button class="filter-item" onclick="applyGridFilter('bottoms')">Bottoms</button>
+            </div>
+        </aside>
+
+        <section>
+            <div class="products-grid" id="catalog-target">
+                <!-- Javascript populates items here sequentially -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Side View Flyout Shopping Cart Component Container -->
+    <div class="side-cart" id="side-cart-element">
+        <div class="cart-title-area">
+            <h2>Shopping Bag</h2>
+            <button class="exit-cart" onclick="toggleCartDisplay()">&times;</button>
+        </div>
+        
+        <div class="cart-scrollway" id="basket-view-container">
+            <!-- Items generated interactively -->
+            <p class="empty-basket">Your bag is empty.</p>
+        </div>
+
+        <div class="cart-checkout-box">
+            <div class="receipt-row">
+                <span>Subtotal</span>
+                <span id="bill-subtotal">$0.00</span>
+            </div>
+            <div class="receipt-row">
+                <span>Shipping</span>
+                <span id="bill-shipping">Complimentary</span>
+            </div>
+            <div class="receipt-row grand-total">
+                <span>Total Due</span>
+                <span id="bill-grand-total">$0.00</span>
+            </div>
+            <button class="pay-button" onclick="executeMockCheckout()">Proceed To Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Modally opaque screen filter layer -->
+    <div class="body-screen-mask" id="screen-mask-element" onclick="toggleCartDisplay()"></div>
+
+    <footer>
+        <p>&copy; 2026 AURA Studio Inc. Conscious design execution.</p>
+    </footer>
+
+    <!-- EMBEDDED JAVASCRIPT (Functional Engine) -->
+    <script>
+        // 1. Immutable Store Database
+        const catalogDataset = [
+            {
+                id: 101,
+                title: "Heavyweight Knit Mockneck",
+                division: "tops",
+                price: 58.00,
+                photoUrl: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 102,
+                title: "Minimalist Canvas Chore Jacket",
+                division: "outerwear",
+                price: 145.00,
+                photoUrl: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 103,
+                title: "Relaxed Tapered Pleated Trouser",
+                division: "bottoms",
+                price: 88.00,
+                photoUrl: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 104,
+                title: "Organic Looped Cotton Hoodie",
+                division: "tops",
+                price: 92.00,
+                photoUrl: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 105,
+                title: "Unstructured Tailored Blazer",
+                division: "outerwear",
+                price: 210.00,
+                photoUrl: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 106,
+                title: "Cropped Twill Field Pant",
+                division: "bottoms",
+                price: 78.00,
+                photoUrl: "https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // 2. Mutable Global Cart Context Array Tracker
+        let activeUserBasket = [];
+
+        // App Initializer Setup
+        window.addEventListener("DOMContentLoaded", () => {
+            generateCatalogCards(catalogDataset);
+        });
+
+        // 3. Dynamically Generate Catalog DOM elements
+        function generateCatalogCards(itemsArray) {
+            const container = document.getElementById("catalog-target");
+            container.innerHTML = ""; // Wipe past visual nodes
+            
+            itemsArray.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "item-card";
+                card.innerHTML = `
+                    <div class="img-wrapper">
+                        <img src="${item.photoUrl}" alt="${item.title}" loading="lazy">
+                    </div>
+                    <div class="item-meta">
+                        <span class="tag">${item.division}</span>
+                        <h3>${item.title}</h3>
+                        <p class="cost">$${item.price.toFixed(2)}</p>
+                        <button class="add-to-bag" onclick="appendItemToBasket(${item.id})">Add To Bag</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 4. Handle Filter Filtering Sorting Engine
+        function applyGridFilter(targetDivision) {
+            const filterButtons = document.querySelectorAll(".filter-item");
+            filterButtons.forEach(btn => btn.classList.remove("active"));
+            event.target.classList.add("active");
+
+            if (targetDivision === "all") {
+                generateCatalogCards(catalogDataset);
+            } else {
+                const groupedResult = catalogDataset.filter(item => item.division === targetDivision);
+                generateCatalogCards(groupedResult);
+            }
+        }
+
+        // 5. Open/Close Slide Panel Toggle Framework
+        function toggleCartDisplay() {
+            document.getElementById("side-cart-element").classList.toggle("visible");
+            document.getElementById("screen-mask-element").classList.toggle("visible");
+        }
+
+        // 6. Push Items into Active Cart State
+        function appendItemToBasket(itemId) {
+            const foundationalItem = catalogDataset.find(prod => prod.id === itemId);
+            const verifiedDuplicateItem = activeUserBasket.find(entry => entry.id === itemId);
+
+            if (verifiedDuplicateItem) {
+                verifiedDuplicateItem.unitsCount += 1;
+            } else {
+                activeUserBasket.push({ ...foundationalItem, unitsCount: 1 });
+            }
+
+            refreshBasketInterface();
+            
+            // Auto open panel drawer
+            document.getElementById("side-cart-element").classList.add("visible");
+            document.getElementById("screen-mask-element").classList.add("visible");
+        }
+
+        // 7. Unit Increments Operations Alterations
+        function adjustItemUnitsCount(itemId, numericDelta) {
+            const targetedItem = activeUserBasket.find(entry => entry.id === itemId);
+            if (!targetedItem) return;
+
+            targetedItem.unitsCount += numericDelta;
+            
+            if (targetedItem.unitsCount <= 0) {
+                activeUserBasket = activeUserBasket.filter(entry => entry.id !== itemId);
+            }
+
+            refreshBasketInterface();
+        }
+
+        // 8. Financial Engine Calculation and Redraw Controller
+        function refreshBasketInterface() {
+            const itemsArea = document.getElementById("basket-view-container");
+            const generalCounter = document.getElementById("cart-counter");
+            
+            const universalSummedUnits = activeUserBasket.reduce((accumulator, product) => accumulator + product.unitsCount, 0);
+            generalCounter.innerText = universalSummedUnits;
+
+            if (activeUserBasket.length === 0) {
+                itemsArea.innerHTML = '<p class="empty-basket">Your bag is empty.</p>';
+                document.getElementById("bill-subtotal").innerText = "$0.00";
+                document.getElementById("bill-grand-total").innerText = "$0.00";
+                return;
+            }
+
+            itemsArea.innerHTML = "";
+            let computedFinancialSubtotal = 0;
+
+            activeUserBasket.forEach(entry => {
+                const combinedRowCost = entry.price * entry.unitsCount;
+                computedFinancialSubtotal += combinedRowCost;
+                
+                const entryElementRow = document.createElement("div");
+                entryElementRow.className = "cart-entry";
+                entryElementRow.innerHTML = `
+                    <img src="${entry.photoUrl}" alt="${entry.title}">
+                    <div class="entry-details">
+                        <h4>${entry.title}</h4>
+                        <div class="entry-price">$${combinedRowCost.toFixed(2)}</div>
+                        <div class="qty-controls">
+                            <button class="control-btn" onclick="adjustItemUnitsCount(${entry.id}, -1)">-</button>
+                            <span>${entry.unitsCount}</span>
+                            <button class="control-btn" onclick="adjustItemUnitsCount(${entry.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+                itemsArea.appendChild(entryElementRow);
+            });
+
+            document.getElementById("bill-subtotal").innerText = `$${computedFinancialSubtotal.toFixed(2)}`;
+            document.getElementById("bill-grand-total").innerText = `$${computedFinancialSubtotal.toFixed(2)}`;
+        }
+
+        // 9. Processing Simulation Controller
+        function executeMockCheckout() {
+            if (activeUserBasket.length === 0) {
+                alert("Please add items to your bag before proceeding.");
+                return;
+            }
+            alert("Securely routing transaction data to distribution channels... Order Success!");
+            activeUserBasket = [];
+            refreshBasketInterface();
+            toggleCartDisplay();
+        }
+    </script>
+</body>
+</html>
